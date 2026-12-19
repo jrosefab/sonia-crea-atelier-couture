@@ -79,11 +79,7 @@ p { line-height: 1.8; }
 .about { display: grid; grid-template-columns: .9fr 1fr; gap: 110px; align-items: center; }
 .about-visual { position: relative; padding: 0 25px 30px 0; }
 .about-visual::after { content: ''; position: absolute; inset: 25px 0 0 25px; border: 1px solid #cfbfa9; z-index: -1; }
-.portrait, .portrait-placeholder { width: 100%; height: 460px; object-fit: cover; object-position: center 30%; }
-.portrait-placeholder { background: #ebe3d7; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 25px; }
-.portrait-placeholder .signature { font-size: 3.7rem; line-height: 1.1; }
-.portrait-placeholder p { font-size: .76rem; color: var(--muted); }
-.thread-art { color: #9d7044; font-size: 2.5rem; }
+.portrait { width: 100%; height: 460px; object-fit: cover; object-position: center 15%; mask-image: linear-gradient(to bottom, black 82%, transparent); }
 .about-label { position: absolute; bottom: 9px; right: 34px; font-size: .5rem; letter-spacing: .18em; }
 .about-copy h2 { margin: 18px 0 25px; }
 .about-copy > p:not(.eyebrow) { font-size: .84rem; color: var(--muted); margin-top: 15px; }
@@ -183,7 +179,7 @@ select { padding-right: 8px; }
 .admin-card { border: 1px solid var(--line); background: white; padding: 30px; }
 .admin-card h2 { margin-block: 12px 25px; }
 .admin-card label { margin-bottom: 18px; }
-.admin-portrait { width: 160px; height: 160px; object-fit: cover; background: #f1ebe2; margin-bottom: 20px; }
+.admin-portrait { width: 160px; height: 160px; object-fit: cover; object-position: center 15%; background: #f1ebe2; margin-bottom: 20px; }
 .admin-portrait.empty-state { display: grid; place-items: center; padding: 20px; font-size: .75rem; }
 .admin-feedback { min-height: 80px; position: sticky; top: 94px; z-index: 5; }
 .admin-feedback:empty { pointer-events: none; }
@@ -253,8 +249,7 @@ select { padding-right: 8px; }
   .values-strip .container { flex-wrap: wrap; justify-content: center; column-gap: 22px; row-gap: 12px; }
   .values-strip span[aria-hidden] { display: none; }
   .about { gap: 35px; }
-  .portrait, .portrait-placeholder { height: 410px; }
-  .portrait-placeholder .signature { font-size: 3rem; }
+  .portrait { height: 410px; }
   .section-heading > p br { display: none; }
   .service-grid { gap: 14px; }
   .service-card h3 { font-size: 1.55rem; }
@@ -291,7 +286,7 @@ select { padding-right: 8px; }
   .values-strip span { font-size: .6rem; }
   .about { grid-template-columns: 1fr; gap: 45px; }
   .about-visual { max-width: 410px; }
-  .portrait, .portrait-placeholder { height: 385px; }
+  .portrait { height: 385px; }
   .section-heading { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 29px; }
   .section-heading h2 { margin-top: 12px; }
   .section-heading > p { margin-top: 0; }

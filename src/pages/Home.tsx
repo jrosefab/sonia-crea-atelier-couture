@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Brand from '../components/Brand'
 import ContactForm from '../components/ContactForm'
-import { CATEGORIES, type Category } from '../data/site'
+import { CATEGORIES, defaultPortraitUrl, type Category } from '../data/site'
 import { useSiteContent } from '../hooks/useSiteContent'
 
 const services = [
@@ -49,7 +49,7 @@ export default function Home() {
       <div className="values-strip"><div className="container"><span>Créations sur mesure</span><span aria-hidden="true">✧</span><span>Finitions soignées</span><span aria-hidden="true">✧</span><span>À l’écoute de vos envies</span><span aria-hidden="true">✧</span><span>Le goût du détail</span></div></div>
       <section className="section container about" id="a-propos">
         <div className="about-visual">
-          {content.portrait ? <img className="portrait" src={content.portrait.url} alt="Sonia, couturière passionnée" loading="lazy" /> : <div className="portrait-placeholder"><span className="eyebrow">L’ATELIER DE SONIA</span><span className="signature">Coudre,<br />c’est aimer.</span><span className="thread-art" aria-hidden="true">✧</span><p>Une passion qui se transmet,<br />un point à la fois.</p></div>}
+          <img className="portrait" src={content.portrait?.url ?? defaultPortraitUrl} alt="Sonia, couturière passionnée" loading="lazy" />
           <span className="about-label">LA PASSION AU BOUT DES DOIGTS</span>
         </div>
         <div className="about-copy"><p className="eyebrow">ENCHANTÉE, MOI C’EST SONIA</p><h2>Bien plus qu’un métier,<br /><em>une histoire de passion.</em></h2>

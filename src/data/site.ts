@@ -19,6 +19,8 @@ export interface SiteContent {
   portrait: Portrait | null
 }
 
+export const defaultPortraitUrl = '/images/moi.jpeg'
+
 const initialPhotos: [number, string, Category][] = [
   [8, 'Bordeaux & fils d’or', 'Cérémonie'],
   [14, 'Madras & dentelle', 'Tradition'],

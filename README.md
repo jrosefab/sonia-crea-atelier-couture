@@ -36,7 +36,7 @@ La galerie et le portrait sont conservés dans `site/content` (Firestore). Les n
 
 Les photos représentant des personnes, notamment des enfants, sont conservées dans `assets/archive` plutôt que publiées automatiquement. Elles pourront être ajoutées depuis `/admin` après vérification du droit à l’image. Les autres photos sont déjà présentées. `backup-fr-translations.jpeg` est également archivé. Retirer une photo initiale de la galerie ne supprime pas son fichier public : pour la dépublier complètement, retirez aussi le fichier de `public/images/creations` et redéployez. Les nouvelles images retirées sont supprimées de Storage.
 
-Le fichier `moi.jpeg` n’était pas présent. Un encart illustré le remplace sans inventer de portrait ; téléversez la photo de Sonia depuis `/admin`. Le CV fourni est public et accessible depuis la présentation : vérifiez que ses informations peuvent être publiées.
+Le portrait `public/images/moi.jpeg` apparaît dans « Mon histoire », avec un cadrage sur le haut du corps et un fondu en bas. Il est aussi affiché dans `/admin`. Un portrait téléversé depuis `/admin` le remplace ; si aucun portrait n’est configuré dans Firestore, la photo locale reste affichée. Le CV fourni est public et accessible depuis la présentation : vérifiez que ses informations peuvent être publiées.
 
 ## Configurer Firebase avant la mise en ligne
 
