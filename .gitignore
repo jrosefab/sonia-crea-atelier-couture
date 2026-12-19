@@ -1,0 +1,7 @@
+.DS_Store
+.idea/
+.firebase/
+firebase-debug.log*
+node_modules/
+functions/node_modules/
+functions/lib/
