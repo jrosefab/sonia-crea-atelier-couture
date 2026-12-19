@@ -1,0 +1,50 @@
+import { expect, test } from '@playwright/test'
+
+test('site presents Sonia, working images, services, CV and gallery filters', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.goto('/')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Une création unique.')
+  await expect(page.getByRole('heading', { name: 'Tradition & identité' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Vos moments précieux' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Une seconde vie' })).toBeVisible()
+  await expect(page.locator('.creation-card')).toHaveCount(6)
+  await page.getByRole('button', { name: 'Tradition', exact: true }).click()
+  await expect(page.locator('.creation-card')).toHaveCount(2)
+  await page.getByRole('button', { name: 'Tout', exact: true }).click()
+  await page.getByRole('button', { name: 'Voir toutes les créations' }).click()
+  await expect(page.locator('.creation-card')).toHaveCount(14)
+  const imagesLoaded = await page.locator('img').evaluateAll(async (images) => {
+    await Promise.all(images.map((image) => (image as HTMLImageElement).decode()))
+    return images.every((image) => (image as HTMLImageElement).naturalWidth > 0)
+  })
+  expect(imagesLoaded).toBe(true)
+  const cv = await page.request.get('/documents/cv-sonia.pdf')
+  expect(cv.ok()).toBe(true)
+  expect(cv.headers()['content-type']).toContain('application/pdf')
+  expect(errors).toEqual([])
+})
+
+test('mobile menu and layout stay usable without horizontal overflow', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.goto('/')
+  const menu = page.getByRole('button', { name: 'Menu', exact: true })
+  await menu.click()
+  await expect(page.getByRole('button', { name: 'Fermer', exact: true })).toHaveAttribute('aria-expanded', 'true')
+  await page.getByRole('navigation').getByRole('link', { name: 'Prestations', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Menu', exact: true })).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.getByLabel('Prestation souhaitée')).toBeVisible()
+  await expect(page.getByLabel('Votre budget en euros')).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+})
+
+test('admin is private, no signup is offered, and unknown routes show a useful page', async ({ page }) => {
+  await page.goto('/admin')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Bienvenue')
+  await expect(page.getByLabel('Mot de passe')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Se connecter' })).toBeVisible()
+  await expect(page.getByRole('tab', { name: 'Demandes de contact' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /inscri/i })).toHaveCount(0)
+  await page.goto('/page-inconnue')
+  await expect(page.getByRole('heading', { name: 'Cette page n’existe pas.' })).toBeVisible()
+})

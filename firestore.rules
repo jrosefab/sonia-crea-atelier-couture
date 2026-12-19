@@ -1,18 +1,36 @@
-rules_version='2'
-
+rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'password';
+    }
+
+    match /site/content {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['gallery', 'portrait'])
+        && request.resource.data.keys().hasAll(['gallery', 'portrait'])
+        && request.resource.data.gallery is list
+        && request.resource.data.gallery.size() <= 100
+        && (request.resource.data.portrait == null
+          || (request.resource.data.portrait is map
+            && request.resource.data.portrait.keys().hasOnly(['url', 'storagePath'])
+            && request.resource.data.portrait.url is string
+            && request.resource.data.portrait.storagePath is string));
+    }
+
+    match /contacts/{contactId} {
+      allow read, delete: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['new', 'in-progress', 'completed'];
+      // Creation only through the validated, App Check protected Cloud Function.
+      allow create: if false;
+    }
+
     match /{document=**} {
-      // This rule allows anyone with your database reference to view, edit,
-      // and delete all data in your database. It is useful for getting
-      // started, but it is configured to expire after 30 days because it
-      // leaves your app open to attackers. At that time, all client
-      // requests to your database will be denied.
-      //
-      // Make sure to write security rules for your app before that time, or
-      // else all client requests to your database will be denied until you
-      // update your rules.
-      allow read, write: if request.time < timestamp.date(2027, 1, 18);
+      allow read, write: if false;
     }
   }
 }
