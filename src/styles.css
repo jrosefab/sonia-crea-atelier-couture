@@ -185,6 +185,8 @@ select { padding-right: 8px; }
 .admin-feedback:empty { pointer-events: none; }
 .admin-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
 .admin-creation { background: white; border: 1px solid var(--line); }
+.creation-position { padding: 15px 20px; background: #f2eee6; border-bottom: 1px solid var(--line); }
+.creation-position label { margin-bottom: 0; }
 .admin-creation > img { height: 255px; width: 100%; object-fit: cover; }
 .admin-creation form { padding: 20px; }
 .admin-creation label { margin-bottom: 14px; }

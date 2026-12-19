@@ -88,10 +88,17 @@ function validImageUrl(value: string) {
 }
 
 export function moveCreation(content: SiteContent, id: string, direction: -1 | 1): SiteContent {
+  const index = content.gallery.findIndex((item) => item.id === id)
+  if (index === -1) return content
+  return positionCreation(content, id, index + direction)
+}
+
+export function positionCreation(content: SiteContent, id: string, target: number): SiteContent {
+  const index = content.gallery.findIndex((item) => item.id === id)
+  if (index === -1 || index === target || !Number.isInteger(target) ||
+      target < 0 || target >= content.gallery.length) return content
   const gallery = [...content.gallery]
-  const index = gallery.findIndex((item) => item.id === id)
-  const target = index + direction
-  if (index === -1 || target < 0 || target >= gallery.length) return content
-  ;[gallery[index], gallery[target]] = [gallery[target], gallery[index]]
+  const [creation] = gallery.splice(index, 1)
+  gallery.splice(target, 0, creation)
   return { ...content, gallery }
 }

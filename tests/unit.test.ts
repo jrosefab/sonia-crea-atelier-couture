@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { existsSync } from 'node:fs'
 import { SERVICES, validateContact } from '../functions/src/contact.ts'
-import { initialContent, moveCreation, parseSiteContent } from '../src/data/site.ts'
+import { initialContent, moveCreation, parseSiteContent, positionCreation } from '../src/data/site.ts'
 import { MAX_IMAGE_SIZE, validateImage } from '../src/lib/images.ts'
 
 const valid = {
@@ -55,6 +55,20 @@ test('gallery shape, unique IDs, safe URLs and referenced assets are checked', (
   assert.throws(() => parseSiteContent({ ...initialContent, gallery: [{ ...initialContent.gallery[0], url: 'javascript:alert(1)' }] }))
   assert.throws(() => parseSiteContent({ ...initialContent, portrait: { url: 'https://unknown.example/me.jpg', storagePath: 'site/me' } }))
   assert.throws(() => parseSiteContent({ gallery: new Array(101), portrait: null }))
+})
+
+test('direct positioning shifts other images without losing their relative order', () => {
+  const id = initialContent.gallery.at(-1)!.id
+  const first = positionCreation(initialContent, id, 0)
+  assert.equal(first.gallery[0].id, id)
+  assert.deepEqual(first.gallery.slice(1), initialContent.gallery.slice(0, -1))
+  assert.deepEqual(positionCreation(first, id, first.gallery.length - 1), initialContent)
+  assert.equal(initialContent.gallery.at(-1)!.id, id)
+  for (const target of [-1, initialContent.gallery.length, 0.5, NaN]) {
+    assert.equal(positionCreation(initialContent, id, target), initialContent)
+  }
+  assert.equal(positionCreation(initialContent, 'missing', 0), initialContent)
+  assert.equal(positionCreation(first, id, 0), first)
 })
 
 test('image validation enforces the exact 8 MiB limit and supported types', () => {
